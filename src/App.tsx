@@ -1,25 +1,28 @@
-import React from 'react';
-import logo from './logo.svg';
+import { useState } from 'react';
 import './App.css';
+import About from './components/About';
+import JobList from './pages/JobList';
+import Navbar from './components/Navbar';
 
 function App() {
+  const [filters, setFilters] = useState({
+      page: 1,
+      limit: 5,
+      employmentType:"",
+      workExperience: "" ,
+      jobTitle: "",
+      location: "",
+    });
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+     <>
+      <Navbar />
+      {/* Pass filters and setter to About */}
+      <About filters={filters} setFilters={setFilters} />
+      <div className="min-h-screen p-6 bg-gray-50">
+        {/* Pass filters to JobList */}
+        <JobList filters={filters} setFilters={setFilters} />
+      </div>
+    </>
   );
 }
 
