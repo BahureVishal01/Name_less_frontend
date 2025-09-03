@@ -31,7 +31,7 @@ export default function JobCard({
 
       {companyLogo && (
         <img
-          src={`http://localhost:4000${companyLogo}`}
+          src={`http://localhost:8080${companyLogo}`}
           alt={companyName}
           className="w-12 h-12 rounded-lg object-contain border"
         />

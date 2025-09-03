@@ -12,9 +12,9 @@ export default function Navbar() {
       {/* Center Links */}
       <div className="hidden md:flex space-x-6 text-sm font-medium">
         <Link to="/" className="hover:text-blue-600">Start a search</Link>
-        <Link to="/jobs" className="hover:text-blue-600">Jobs list</Link>
-        <Link to="/salary" className="hover:text-blue-600">Salary estimate</Link>
-        <Link to="/pricing" className="hover:text-blue-600">Pricing</Link>
+        <Link to="/" className="hover:text-blue-600">Jobs list</Link>
+        <Link to="/" className="hover:text-blue-600">Salary estimate</Link>
+        <Link to="/" className="hover:text-blue-600">Pricing</Link>
       </div>
 
       {/* Buttons */}

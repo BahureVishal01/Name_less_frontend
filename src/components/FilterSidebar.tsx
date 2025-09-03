@@ -70,7 +70,7 @@ export default function FilterSidebar({ filters, setFilters }: Props) {
       <div>
         <h3 className="font-bold mb-2">Salary</h3>
         <div className="flex space-x-2">
-          {["Hourly", "Monthly", "Yearly"].map((type) => (
+          {["Hourly","Weekly", "Monthly"].map((type) => (
             <button
               key={type}
               onClick={() => setFilters({ ...filters, salaryType: type })}

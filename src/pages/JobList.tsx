@@ -3,12 +3,12 @@ import FilterSidebar from "../components/FilterSidebar";
 import JobCard from "../components/JobCard";
 import { addEmail, getJobs, uploadresume } from "../api/job";
 
-import { EmploymentType, Job, JobsResponse, WorkExperience } from "../types/enums";
+import { Job } from "../types/enums";
 
 
 export default function JobList({ filters, setFilters }: any) {
 
-  console.log("Filters in JobList:", filters);// undefined
+
   const [jobs, setJobs] = useState<Job[]>([]);
   const [meta, setMeta] = useState<{ total: number; totalPages: number }>({
     total: 0,
@@ -58,6 +58,8 @@ export default function JobList({ filters, setFilters }: any) {
       const response = await addEmail(email);
       setMessage(response.message);
       setEmail("");
+        setLoading(true);
+   
     } catch (error: any) {
       setMessage(error.response?.data?.error || "Something went wrong");
     } finally {
@@ -87,7 +89,7 @@ export default function JobList({ filters, setFilters }: any) {
       setMessage(err.response?.data?.error?.message || "Something went wrong");
     }
   };
-  console.log("Jobs data:", jobs);
+
   return (
     <div className="flex justify-center">
       <div className="w-[1440px] h-[1000px] pt-12 pr-16 pb-16 pl-16 grid grid-cols-12 gap-6 bg-white shadow">
